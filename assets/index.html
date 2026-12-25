@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="코드와 한국어 설명을 함께 읽기 위한 고정폭 글꼴입니다. 영문은 Source Code Pro입니다. 한글은 은돋움과 은바탕 중에서 고를 수 있습니다.">
+  <title>UnCodePro · 한영 고정폭 코딩 글꼴</title>
+  <link rel="stylesheet" href="./uncodepro.css">
+  <style>
+    :root {
+      --paper: #ffffff; --ink: #162449; --sub: #435579; --accent: #2446bd;
+      --tint: #edf3ff; --line: #c2d1ee; --reference: #f3f5f9;
+      --rule: #3856b51c; --mono: "UnCodePro", monospace; --serif: "UnCodePro Serif", monospace;
+      --size: 14px; --leading: 25px; --name-width: 20%;
+      --ui: system-ui, "Malgun Gothic", sans-serif;
+      font: 16px/1.75 var(--ui); color: var(--ink); background: var(--paper); color-scheme: light;
+      word-break: keep-all; overflow-wrap: anywhere; font-synthesis: none;
+    }
+    :root.dark {
+      --paper: #131e39; --ink: #f4f7ff; --sub: #c5d4ed; --accent: #a5c2ff;
+      --tint: #1e2d51; --line: #40567c; --reference: #24324c; --rule: #abcdef22; color-scheme: dark;
+    }
+    * { box-sizing: border-box }
+    body, p, h1, h2, h3, pre, figure { margin: 0 }
+    .wrap, main > section:not(.hero), footer { width: min(1120px, 90%); margin-inline: auto }
+    a { color: inherit; text-underline-offset: .25em }
+    button, input { font: inherit; color: inherit; accent-color: var(--accent); cursor: pointer }
+    button { background: none; border: none; padding: 0 }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 3px }
+    header, .hero { background: var(--tint) }
+    header .wrap, nav, footer, .brand, .actions, .tools, .tabs, .adjust, .download {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    header .wrap, footer, .tools, .download { justify-content: space-between }
+    header .wrap { padding-block: 24px }
+    header a, .actions a { text-decoration: none }
+    .brand { gap: 11px; font: 700 28px/1 var(--mono); letter-spacing: -.04em }
+    .mark { height: 26px; width: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 3px }
+    .mark i { background: var(--accent); border-radius: 2px }
+    .mark i:last-child { grid-column: span 2 }
+    nav { column-gap: 30px; font-size: 14px; font-weight: 600 }
+    nav a:hover, .more:hover { color: var(--accent); text-decoration: underline }
+    .theme { display: flex; align-items: center; gap: 8px }
+    .theme::before { content: ""; width: 15px; height: 15px; border-radius: 50%; border: 1.5px solid;
+      background: linear-gradient(90deg, currentColor 50%, transparent 50%) }
+    .theme:hover { color: var(--accent) }
+    .hero { padding: 62px 0 0 }
+    .proof { container-type: inline-size; padding-bottom: 62px }
+    .pair { display: grid; grid-template-columns: var(--name-width) 11ch; align-items: center;
+      font: 400 100px/1.23 var(--mono); font-size: 12.11cqw }
+    .pair + .pair { color: var(--accent) }
+    .label { font: 700 16px/1.65 var(--mono); padding-right: 12px }
+    .label small { display: block; font: 14px/1.85 var(--ui); color: var(--sub) }
+    .strip { position: relative; white-space: nowrap; box-shadow: inset 0 1px var(--line), 1px 0 var(--line);
+      background: repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px 1ch) }
+    .strip::after { content: ""; position: absolute; left: 0; width: 100%; bottom: .26em;
+      border-bottom: 1px dashed currentColor; opacity: .3; pointer-events: none }
+    .pair:last-child .strip { font-family: var(--serif);
+      box-shadow: inset 0 1px var(--line), inset 0 -1px var(--line), 1px 0 var(--line) }
+    .measure { --unit: 1ch; position: absolute; left: 0; width: 4ch; height: 9px;
+      bottom: 100%; border-right: 1px solid; border-top: 1px solid;
+      background: repeating-linear-gradient(to right, currentColor 0 1px, transparent 1px var(--unit)) }
+    .measure span { position: absolute; text-align: center; left: 0; width: 100%; bottom: 13px;
+      font: 600 13px/1.4 var(--ui) }
+    .pair:last-child .measure { --unit: 2ch; top: 100%; border-top: none; border-bottom: 1px solid }
+    .pair:last-child .measure span { top: 13px; bottom: auto }
+    .download { padding: 26px 0 32px; gap: 24px; border-top: 1px solid var(--line) }
+    .intro { font: 400 17px/1.8 var(--mono); letter-spacing: -.015em }
+    .actions { gap: 10px }
+    .actions a { display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--accent);
+      border-radius: 6px; padding: 11px 18px; color: var(--accent); font-weight: 650; font-size: 15px }
+    .actions svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.75;
+      stroke-linecap: round; stroke-linejoin: round }
+    .actions .primary { background: var(--accent); color: var(--paper) }
+    .actions a:hover { text-decoration: underline }
+    section { scroll-margin-top: 16px }
+    #compare { padding-top: 64px }
+    h2 { font: 700 clamp(21px, 2.35vw, 27px)/1.4 var(--mono); letter-spacing: -.055em }
+    .more { font-size: 15px; font-weight: 600; color: var(--accent) }
+    .hint { font-size: 16px; color: var(--sub); margin: 14px 0 26px }
+    .tools { gap: 16px 20px; margin-block: 24px 18px }
+    .tabs { gap: 4px }
+    .tabs button { font-size: 14px; padding: 6px 10px; border-radius: 5px; font-weight: 550; white-space: nowrap }
+    .tabs button:hover { background: var(--tint) }
+    .tabs [aria-pressed=true], .tabs [aria-pressed=true]:hover { background: var(--accent); color: var(--paper) }
+    .adjust { gap: 14px; font-size: 14px }
+    .adjust .theme { white-space: nowrap }
+    input[type=range] { width: 108px; margin: 0 }
+    output { min-width: 4ch; font: 15px var(--mono) }
+    input[type=checkbox] { width: 15px; height: 15px; margin: 0 }
+    .adjust label { display: inline-flex; align-items: center; gap: 7px; cursor: pointer }
+    .sheets { border-block: 1px solid var(--line) }
+    .sheet { display: grid; grid-template-columns: var(--name-width) minmax(0,1fr); padding: 32px 0 }
+    .sheet + .sheet { border-top: 1px dashed var(--line) }
+    .sheet h3 { font: 700 16px/25px var(--mono) }
+    .sheet + .sheet h3 { color: var(--accent) }
+    .sheet h3 span { color: var(--sub); display: block; font: 400 14px/25px var(--ui) }
+    .sheet pre { overflow-x: auto; white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere;
+      color: var(--ink); font: 400 var(--size)/var(--leading) var(--mono); tab-size: 4 }
+    .preserve pre { white-space: pre }
+    /* Source Code Pro's vertical box strokes span 1.4em. */
+    .sheets.terminal { --leading: 1.3em }
+    .sheet:last-child pre { font-family: var(--serif) }
+    .sheet strong { font-weight: 700 }
+    #custom { width: 100%; margin-bottom: 8px; padding: 12px 16px; resize: vertical;
+      border: 1px solid var(--line); border-radius: 8px; background: var(--paper);
+      color: var(--ink); font: 16px/1.6 var(--mono); tab-size: 4 }
+    .guide pre {
+      background: linear-gradient(90deg, var(--rule) 1px, transparent 1px),
+                  linear-gradient(0deg, var(--rule) 1px, transparent 1px);
+      background-size: 2ch var(--leading); background-attachment: local;
+    }
+    #feedback { font-size: 14px; color: var(--sub); padding: 0 0 12px }
+    .essay, .install { display: grid; grid-template-columns: var(--name-width) minmax(0, 78ch); gap: 0;
+      margin-block: 76px; padding-top: 64px; border-top: 1px solid var(--line) }
+    .essay { border: none; padding-top: 0 }
+    .essay p, .install p { line-height: 1.9; color: var(--sub) }
+    .essay p + p { margin-top: 22px }
+    .install p + p { margin-top: 12px }
+    .study { margin-block: 76px; padding-top: 64px; border-top: 1px solid var(--line) }
+    .study .hint { max-width: 51em; line-height: 1.8; margin-bottom: 10px }
+    .criteria { padding-left: 1.35em; margin: 0 0 28px; color: var(--sub) }
+    .criteria li + li { margin-top: 5px }
+    .criteria li::marker { color: var(--accent) }
+    .conditions { margin-bottom: 16px; font-size: 15px; color: var(--sub) }
+    .scroll { overflow-x: auto; border: 1px solid var(--line); background: var(--paper); border-radius: 10px }
+    table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums }
+    th, td { padding: 14px 20px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--line) }
+    thead th { background: var(--tint); font-size: 14px; font-weight: 600 }
+    th:first-child, thead th:nth-child(2), tbody th { text-align: left }
+    tbody th { font-weight: 500 }
+    th[scope=rowgroup] { color: var(--sub); border-right: 1px solid var(--line) }
+    th[scope=rowgroup] small { display: block; font-size: 13px }
+    tbody td { font: 15px var(--mono) }
+    tbody:last-child tr:last-child > *, tbody:last-child th[scope=rowgroup] { border-bottom: 0 }
+    .reference > * { background: var(--reference) }
+    .pick th[scope=row], .pick td { font-weight: 700; color: var(--accent) }
+    .notes { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin: 42px 0 32px }
+    .notes > div { display: flex; flex-direction: column; align-items: flex-start }
+    .notes h3 { letter-spacing: -.03em; margin-bottom: 12px; font-size: 19px }
+    .notes p { flex: 1 }
+    .notes p, .footnote { font-size: 15px; line-height: 1.8; color: var(--sub) }
+    .notes a { display: inline-block; margin-top: 18px }
+    .footnote { font-size: 14px; margin-top: 10px }
+    .prompt { font: 18px/1.7 var(--mono); color: #f6f8ff; background: #172e5e;
+      margin: 18px 0; padding: 16px 20px; border-radius: 8px; overflow-x: auto }
+    .prompt > div { display: flex; gap: 2ch; width: max-content; white-space: pre; align-items: baseline }
+    .prompt > div + div { margin-top: 8px }
+    .prompt .version { width: 6ch; color: #c6d6f6 }
+    .prompt .nerd { font-family: "UnCodePro NF", monospace }
+    .prompt .nerd span { color: #a8dfff }
+    .install h3 { font-size: 19px; margin-bottom: 12px; letter-spacing: -.02em }
+    .install h3:not(:first-child) { margin-top: 38px }
+    .install ol { margin: 0; padding-left: 1.5em; color: var(--sub); line-height: 1.9 }
+    .install li + li { margin-top: 12px }
+    .install li::marker { color: var(--accent); font-weight: 700 }
+    .install a { color: var(--accent) }
+    .install > div > a { display: inline-block; margin-top: 14px }
+    code { font: 400 1em var(--mono); color: inherit }
+    footer { padding: 24px 0 35px; border-top: 1px solid var(--line); font-size: 14px; color: var(--sub) }
+    footer a { margin-left: 16px }
+    @media (max-width: 1020px) {
+      .intro { font-size: 15px }
+      .actions a { padding: 10px 14px; font-size: 14px }
+      .label, .sheet h3 { font-size: 15px }
+      .hero { padding-top: 45px }
+    }
+    @media (max-width: 960px) {
+      th, td { padding: 10px 12px }
+      th[scope=row], thead th:nth-child(2) { position: sticky; left: 0; box-shadow: 1px 0 var(--line) }
+      th[scope=row] { background: var(--paper) }
+      .reference th[scope=row] { background: var(--reference) }
+      nav { column-gap: 18px }
+      .sheet { grid-template-columns: 160px minmax(0,1fr) }
+      .download { gap: 18px }
+    }
+    @media (max-width: 910px) {
+      :root { --name-width: 23% }
+      .pair { font-size: 11.65cqw }
+      .brand { font-size: 23px }
+      nav { gap: 14px; font-size: 13px }
+      .download { display: grid; gap: 16px; padding-block: 20px 26px }
+      .intro { font-size: 16px }
+      .sheet, .essay, .install { grid-template-columns: minmax(0,1fr); gap: 12px }
+      .sheet h3 span { display: inline; margin-left: 12px }
+      .essay, .install, .study { margin-block: 50px; padding-top: 40px }
+      .essay { padding-top: 0 }
+      .notes { grid-template-columns: 1fr; gap: 32px; margin: 30px 0 }
+      .prompt { font-size: clamp(11px, 3.55vw, 16px); padding: 12px }
+      .tabs button { padding: 5px 9px }
+      .actions a { font-size: 14px; padding: 10px 14px }
+    }
+    @media (max-width: 760px) {
+      nav .wide { display: none }
+      .hero { padding: 52px 0 0 }
+      .mark { width: 22px; height: 22px }
+      .pair { grid-template-columns: minmax(0,1fr); font-size: 15.12cqw }
+      .proof { position: relative; padding-bottom: 52px }
+      .pair .label { display: flex; position: absolute; padding: 0; right: 0; top: -2.6em;
+        font-size: 14px; align-items: center; gap: 8px }
+      .pair:last-child .label { top: auto; bottom: 1.15em }
+      .label small { font-size: 13px }
+      .measure span { bottom: 15px }
+      .pair:last-child .measure span { top: 15px }
+      .intro { font: 16px/1.75 var(--ui) }
+      .intro br { display: none }
+      #compare { padding-top: 44px }
+    }
+    @media (max-width: 700px) {
+      table, thead, tbody { display: block }
+      tr { display: grid; grid-template-columns: 32% 22% 25% 21% }
+      thead th:first-child, .long-label { display: none }
+      th, td, thead th { padding: 11px 5px; font-size: 13px }
+      th { white-space: normal; align-content: center; text-wrap: balance }
+      th[scope=row], thead th:nth-child(2) { position: static; box-shadow: none; padding-left: 10px }
+      th[scope=rowgroup] { grid-column: 1 / -1; border-right: 0; padding: 9px 10px; font-weight: 600 }
+      th[scope=rowgroup] small { display: inline; font-weight: 400; margin-left: 8px }
+      tbody:last-child th[scope=rowgroup] { border-bottom: 1px solid var(--line) }
+      tbody td { font-size: 13px; align-content: center }
+      tr > :last-child { padding-right: 10px }
+      .reference th[scope=rowgroup] { display: none }
+    }
+    @media (max-width: 600px) {
+      header .wrap { padding: 17px 0 }
+      .brand { font-size: 20px; gap: 8px }
+      nav { gap: 13px; font-size: 13px }
+      .theme { gap: 5px }
+      .theme::before { width: 12px; height: 12px }
+      .label small { display: none }
+      .pair .label { font-size: 13px; top: -2.5em }
+      .pair:last-child .label { bottom: 1.4em }
+      .intro { font-size: 15px }
+      .actions { width: 100%; gap: 8px }
+      .actions a { padding: 10px 12px; font-size: 14px; gap: 7px }
+      .actions svg { width: 16px; height: 16px }
+      .sheet { padding: 24px 0 }
+      .sheet h3 span { font-size: 13px }
+      .essay p, .install p, .install li, .hint, .criteria { font-size: 15px }
+      .more { font-size: 14px }
+      .tabs { gap: 4px 2px }
+      .adjust { width: 100%; font-size: 13px }
+      .adjust label:first-child { flex: 1 }
+      input[type=range] { width: 60px; min-width: 48px; flex: 1 }
+      .prompt > div { gap: 1.5ch }
+      .prompt { padding-inline: 10px }
+      footer a { margin: 0 12px 0 0 }
+    }
+    @media (max-width: 370px) {
+      header .wrap { gap: 6px; width: calc(100% - 24px) }
+      .brand { font-size: 17px; gap: 6px }
+      .mark { width: 18px; height: 18px }
+      .actions a { font-size: 13px; padding: 9px }
+      nav { font-size: 12px; gap: 9px }
+      .measure span { font-size: 12px }
+      .adjust { gap: 9px; font-size: 12px }
+      .adjust label { gap: 5px }
+      tr { grid-template-columns: 31% 22% 26% 21% }
+      th, thead th, tbody td { font-size: 12px; padding-inline: 4px }
+      thead th:last-child { padding-inline: 3px }
+      tr > :last-child { padding-right: 7px }
+    }
+    @media (min-width: 911px) and (max-height: 700px) {
+      .hero { padding-top: 40px }
+      .proof { padding-bottom: 48px }
+      .pair { font-size: min(12.11cqw, 18vh) }
+      .download { padding-block: 20px 24px }
+      #compare { padding-top: 44px }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1><a class="brand" href="./index.html"><span aria-hidden="true" class="mark"><i></i><i></i><i></i></span>UnCodePro</a></h1>
+      <nav aria-label="바로 가기">
+        <a class="wide" href="#compare">글꼴 비교</a><a class="wide" href="#story">만든 이유</a>
+        <a class="wide" href="#study">선정 기준</a><a href="#compare" id="try">직접 써 보기</a>
+        <a class="wide" href="#install">설치 방법</a>
+        <button id="theme" type="button" class="theme" aria-pressed="false">어두운 배경</button>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-label="영문 네 글자와 한글 두 글자의 폭 비교">
+      <div class="wrap">
+        <div class="proof">
+          <div class="pair">
+            <p class="label">UnCodePro<small>은돋움</small></p>
+            <div class="strip"><div class="measure"><span>영문 네 글자</span></div>Code와 한글</div>
+          </div>
+          <div class="pair">
+            <p class="label">UnCodePro Serif<small>은바탕</small></p>
+            <div class="strip"><div class="measure"><span>한글 두 글자</span></div>한글과 Code</div>
+          </div>
+        </div>
+        <div class="download">
+          <p class="intro">코드와 한국어 설명을 함께 읽기 위한 고정폭 글꼴입니다. <br>한글 한 글자와 영문 두 글자의 폭이 같습니다.</p>
+          <div class="actions">
+            <a class="primary" href="https://github.com/yjcrocks/UnCodePro/releases/latest/download/UnCodePro-Desktop.zip">
+              <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 2v11m-5-5 5 5 5-5M3 14v3h14v-3"/></svg>설치용 글꼴 받기
+            </a>
+            <a href="https://github.com/yjcrocks/UnCodePro/releases/latest/download/UnCodePro-Web.zip">
+              <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 2v11m-5-5 5 5 5-5M3 14v3h14v-3"/></svg>웹폰트 받기
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title">은돋움과 은바탕 비교</h2>
+      <p class="hint">두 글꼴 모두 영문은 Source Code Pro입니다. 코드에는 은돋움, 긴 글에는 은바탕을 권합니다. 은바탕은 특히 어두운 배경에서 읽기 편합니다.</p>
+      <div class="tools">
+        <div id="tabs" class="tabs" role="group" aria-label="예문 선택"></div>
+        <div class="adjust" role="group" aria-label="예문 표시 설정">
+          <label><input id="size" type="range" min="12" max="24" value="14" aria-label="글자 크기"><output id="px" for="size">14px</output></label>
+          <label><input id="guide" type="checkbox">격자 표시</label>
+          <button id="compare-theme" type="button" class="theme" aria-pressed="false">어두운 배경</button>
+        </div>
+      </div>
+      <textarea hidden id="custom" aria-label="두 글꼴로 비교할 글" rows="3" spellcheck="false" placeholder="평소 읽는 문장이나 코드를 입력하세요."></textarea>
+      <p id="feedback" role="alert" hidden></p>
+      <div id="sheets" class="sheets">
+        <div class="sheet">
+          <h3>UnCodePro<span>은돋움</span></h3>
+          <pre tabindex="0" aria-label="은돋움 예문">검색 결과를 cache에 저장한 뒤 같은 검색어로 다시 요청했습니다.</pre>
+        </div>
+        <div class="sheet">
+          <h3>UnCodePro Serif<span>은바탕</span></h3>
+          <pre tabindex="0" aria-label="은바탕 예문">검색 결과를 cache에 저장한 뒤 같은 검색어로 다시 요청했습니다.</pre>
+        </div>
+      </div>
+    </section>
+    <section class="essay" id="story" aria-labelledby="story-title">
+      <h2 id="story-title">만든 이유</h2>
+      <div>
+        <p>Codex, Claude, Gemini 같은 LLM 기반 도구는 답변에 영어와 한국어를 자주 섞어 씁니다. 특히 <code>“cache에”</code>, <code>“keyword로”</code>처럼 영단어에 한글 조사를 붙이는 경우가 많습니다. 이때 영문과 한글의 높이나 굵기가 다르면 유독 눈에 띕니다.</p>
+        <p>평소 쓰던 영문 고정폭 글꼴은 Source Code Pro입니다. 제가 써 본 코딩 글꼴 중에서는 가로폭이 넉넉한 편입니다. 대문자와 소문자의 높이 차이도 뚜렷해 오래 읽어도 편했습니다.</p>
+        <p>그래서 Source Code Pro에 어울리는 한글 글꼴을 찾았습니다. 한글과 영문이 섞인 긴 글도 편하게 읽을 수 있는 고정폭 글꼴을 만들고 싶었습니다.</p>
+      </div>
+    </section>
+    <section id="study" class="study" aria-labelledby="study-title">
+      <h2 id="study-title">한글 글꼴을 고른 기준</h2>
+      <p class="hint">한글 글꼴을 고를 때 세 가지를 살펴봤습니다.</p>
+      <ol class="criteria">
+        <li>글자의 가로세로 비율을 비교했습니다.</li>
+        <li>영문과 한글의 중심이 같은 높이에 있는지 확인했습니다.</li>
+        <li>조금 떨어져서 문단 전체를 보고 영문과 한글의 명암을 비교했습니다.</li>
+      </ol>
+      <p class="conditions">아래는 같은 문장을 원본 글꼴로 표시해 측정한 결과입니다. 글자 크기는 14px, 줄 높이는 25px로 설정했습니다. 영문과 한글의 폭은 1:2로 맞췄습니다.</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="원본 글꼴의 견본 측정값">
+        <table aria-label="Source Code Pro와 돋움체, 바탕체의 글자 높이, 무게중심, 잉크 밀도 비교">
+          <thead>
+            <tr><th scope="col">구분</th><th scope="col">원본 글꼴</th><th scope="col" aria-label="평균 글자 높이"><span class="long-label">평균 </span>글자 높이</th><th scope="col" aria-label="영문과의 무게중심 차이"><span class="long-label">영문과의 무게</span>중심 차이</th><th scope="col">잉크 밀도</th></tr>
+          </thead>
+          <tbody>
+            <tr class="reference"><th scope="rowgroup">영문</th><th scope="row">Source Code Pro</th><td>8.37px</td><td>기준</td><td>8.78%</td></tr>
+          </tbody>
+          <tbody>
+            <tr><th scope="rowgroup" rowspan="2">돋움체<small lang="en">sans-serif</small></th><th scope="row">D2Coding</th><td>12.70px</td><td>0.63px 위</td><td>10.20%</td></tr>
+            <tr class="pick"><th scope="row">은돋움</th><td>12.18px</td><td>0.18px 위</td><td>9.68%</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="pick"><th scope="rowgroup" rowspan="2">바탕체<small lang="en">serif</small></th><th scope="row">은바탕</th><td>12.35px</td><td>0.57px 위</td><td>8.61%</td></tr>
+            <tr><th scope="row">Noto Serif KR</th><td>13.18px</td><td>1.41px 위</td><td>7.16%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="footnote">잉크 밀도는 글자마다 획이 차지하는 면적과 진하기를 반영한 값입니다. 문장이나 화면 환경에 따라 측정값은 달라집니다.</p>
+      <div class="notes">
+        <div>
+          <h3>돋움체 중에서 은돋움을 고른 이유</h3>
+          <p>은돋움은 세 항목 모두 D2Coding보다 영문에 가까웠습니다. 특히 무게중심 차이는 0.18px였습니다. <code>“API를”</code>처럼 영단어 바로 뒤에 조사가 와도 두 글꼴의 중심이 잘 맞았습니다.</p>
+          <a class="more" data-example="0" href="#compare">한영 혼용 예문 보기</a>
+        </div>
+        <div>
+          <h3>바탕체 중에서 은바탕을 고른 이유</h3>
+          <p>은바탕은 세 항목 모두 Noto Serif KR보다 영문에 가까웠습니다. 긴 줄글에서 잉크 밀도는 Source Code Pro가 8.09%, 은바탕이 8.05%였습니다. 차이는 0.04%p로 두 글꼴의 농도가 거의 같았습니다.</p>
+          <a class="more" data-example="2" href="#compare">줄글 예문 보기</a>
+        </div>
+      </div>
+    </section>
+    <section class="install" id="install" aria-labelledby="install-title">
+      <h2 id="install-title">설치 방법</h2>
+      <div>
+        <h3>편집기와 터미널</h3>
+        <ol>
+          <li><a href="https://github.com/yjcrocks/UnCodePro/releases/latest/download/UnCodePro-Desktop.zip">설치용 글꼴</a>을 내려받아 압축을 푸세요. 원하는 글꼴의 Regular와 Bold 파일을 함께 선택하세요.</li>
+          <li>Windows에서는 마우스 오른쪽 버튼을 누른 뒤 <b>설치</b>를 선택하세요. macOS에서는 <b>서체 관리자</b>에 두 파일을 추가하세요.</li>
+          <li>앱을 다시 열고 글꼴을 선택하세요. 은돋움은 <code>UnCodePro</code>, 은바탕은 <code>UnCodePro Serif</code>입니다.</li>
+        </ol>
+        <a class="more" href="https://github.com/yjcrocks/UnCodePro/blob/main/assets/Desktop.md#설치">VS Code와 터미널 설정 예시</a>
+        <h3 id="nf">터미널에 아이콘을 표시하려면</h3>
+        <p>NF는 <a href="https://www.nerdfonts.com/">Nerd Font</a>의 약자입니다. 기존 글꼴에 개발 도구에서 쓰는 아이콘을 추가한 버전입니다. Powerline 같은 도구로 셸 테마를 꾸밀 때 자주 씁니다.</p>
+        <p>터미널 테마에 따라 폴더나 Git 브랜치 이름 앞에 아이콘이 붙습니다. 글꼴에 해당 아이콘이 없으면 첫 줄처럼 빈 네모가 보일 수 있습니다.</p>
+        <div class="prompt" role="img" aria-label="일반판에서 빈 네모로 보이던 자리에 NF에서는 폴더, Git 브랜치, 설정 아이콘이 표시됩니다.">
+          <div><span class="version">일반판</span><span>□ ~/코드  □ main  □ config.toml</span></div>
+          <div><span class="version">NF</span><span class="nerd"><span>&#xf07b;</span> ~/코드  <span>&#xe725;</span> main  <span>&#xf013;</span> config.toml</span></div>
+        </div>
+        <p>터미널에서 아이콘을 보려면 <code>UnCodePro NF</code>나 <code>UnCodePro Serif NF</code>를 선택하세요. 아이콘이 필요 없다면 이름에 NF가 붙지 않은 일반판을 사용하세요.</p>
+        <h3>웹사이트에 적용하기</h3>
+        <p><a href="https://github.com/yjcrocks/UnCodePro/releases/latest/download/UnCodePro-Web.zip">웹폰트</a>를 내려받아 압축을 푸세요. <code>uncodepro.css</code>와 WOFF2 파일을 같은 폴더에 두세요. CSS를 불러온 뒤 <code>font-family: "UnCodePro", monospace;</code>를 지정하세요. 기본 굵기는 400, 굵은 글씨는 700입니다.</p>
+        <a class="more" href="https://github.com/yjcrocks/UnCodePro/blob/main/assets/Web.md#웹사이트에-적용하기">HTML과 CSS 예시</a>
+      </div>
+    </section>
+  </main>
+  <footer><span>SIL Open Font License 1.1</span>
+    <div><a href="https://github.com/yjcrocks/UnCodePro">GitHub 저장소</a>
+      <a href="https://github.com/yjcrocks/UnCodePro/blob/main/docs/testing.md">빌드와 검증</a>
+      <a href="https://github.com/yjcrocks/UnCodePro/blob/main/NOTICE.md">저작권 안내</a>
+    </div>
+  </footer>
+  <script>
+    const examples = [
+      ['한영 혼용', [
+        '검색 결과를 cache에 저장한 뒤, 같은 keyword로 다시 검색했다.',
+        '첫 요청은 128ms, 두 번째는 9ms였다. 응답 시간(latency)이 눈에 띄게 줄었다.',
+        '이전 버전의 API와 새 API를 비교하니, JSON에서 빠진 값이 하나 있었다.',
+        'README를 열고 "기본값(default)" 항목에 예외 조건을 한 줄 덧붙였다.'
+      ]],
+      ['글자 높이', [
+        '한글과 영문의 중심이 같은 높이에 있는지 확인해 보세요.',
+        '본문 Text 본문    읽기 Reading 읽기    높이 Height 높이    값 Value 값',
+        '한글 xoxo 한글    한글 HOOH 한글       한글 gypq 한글     한글 0123 한글',
+        '버전 v2.1에서 UI를 바꿨습니다. 그림 3의 y축과 표 2의 평균값을 비교해 보세요.'
+      ]],
+      ['줄글', [
+        '편집기는 문서를 저장할 때마다 이전 버전을 남깁니다. 파일을 잘못 고쳤다면',
+        '왼쪽 메뉴에서 변경 기록(History)을 여세요. 목록에서 날짜를 고르면',
+        '그날 저장한 내용과 현재 문서를 나란히 볼 수 있습니다.',
+        '',
+        'The editor keeps a copy each time you save a document. Open History',
+        'and select a date to compare an earlier version with the current one.',
+        '',
+        '일부만 되돌리려면 왼쪽 문서에서 필요한 부분을 복사하세요. 문서 전체를',
+        '되돌리려면 상단의 복원(Restore) 버튼을 누르세요.'
+      ]],
+      ['받침', [
+        '달빛 아래 흙길을 걷다가 낡은 책 한 권을 읽었다.',
+        '값을 잘못 입력했습니다. 빈칸에 숫자를 넣고 다시 읽어 보세요.',
+        '길이 length    읽기 reading    밝기 brightness    저장값 savedValue',
+        '고요한 오후    공공 도서관    moonlight    minimum    rhythm    0Oo Il1',
+        '간격 [값]    경로 (path)    "강물"과 \'river\'    한글/English    파일_v2.txt'
+      ]],
+      ['LaTeX', [
+        '\\subsection{읽기 속도와 글자 간격}',
+        '시선 추적(eye tracking)으로 문장당 읽기 시간과 시선 고정 시간(fixation duration)을',
+        '측정했다. 글자 폭에 따라 줄바꿈 위치를 달리했다.',
+        '',
+        '이 실험에서는 \\textbf{평균 읽기 시간}과 정답률(accuracy)을 함께 보고한다.',
+        '식~\\ref{eq:mean}에서 $t_i$는 참여자 $i$의 응답 시간이다.',
+        '\\begin{equation}',
+        '  \\bar{t} = \\frac{1}{n}\\sum_{i=1}^{n} t_i \\label{eq:mean}',
+        '\\end{equation}'
+      ], true],
+      ['Python', [
+        'def search_notes(query, cache, index):',
+        '    # cache에 결과가 없을 때만 원본 문서를 검색한다.',
+        '    key = query.strip().casefold()',
+        '    if key not in cache:',
+        '        cache[key] = index.search(key, limit=20)',
+        '    results = cache[key]',
+        '    print(f"검색어 \'{query}\'에 해당하는 문서가 {len(results)}건 있습니다.")',
+        '    return results'
+      ], true],
+      ['굵기', [
+        '읽기 시간과 기본값  /  Reading time & default values  /  0123456789',
+        '**읽기 시간과 기본값  /  Reading time & default values  /  0123456789**',
+        '',
+        '저장된 값이 없으면 기본값(default)을 사용하고, 변경 내역을 log에 남깁니다.',
+        '**저장된 값이 없으면 기본값(default)을 사용하고, 변경 내역을 log에 남깁니다.**'
+      ], false, true],
+      ['Codex', [
+        '• 검색 API에 **캐시를 추가했습니다.**',
+        '  재검색 시간이 **119ms** 줄었습니다.',
+        '',
+        '  ┌─────────┬─────────┬─────────┐',
+        '  │ 요청    │ 변경 전 │ 변경 후 │',
+        '  ├─────────┼─────────┼─────────┤',
+        '  │ 첫 검색 │   128ms │   128ms │',
+        '  │ 재검색  │   128ms │     9ms │',
+        '  └─────────┴─────────┴─────────┘',
+        '',
+        '  **테스트 12개**가 모두 통과했습니다.'
+      ], true, true]
+    ];
+    const byId = id => document.getElementById(id);
+    const tabs = byId('tabs'), sheets = byId('sheets'), size = byId('size'), custom = byId('custom');
+    const proofs = [...sheets.querySelectorAll('pre')];
+    function show(lines, preserve, markdown = false) {
+      sheets.classList.toggle('preserve', !!preserve);
+      for (const pre of proofs) {
+        pre.replaceChildren();
+        lines.forEach((text, i) => {
+          if (i) pre.append('\n');
+          // Only built-in examples use Markdown. Typed text stays literal.
+          const parts = markdown ? text.split('**') : [text];
+          parts.forEach((part, j) => {
+            if (j % 2 === 0) {
+              pre.append(part);
+            } else {
+              const strong = document.createElement('strong');
+              strong.textContent = part;
+              pre.append(strong);
+            }
+          });
+        });
+        pre.scrollLeft = 0;
+      }
+    }
+    function showCustom() {
+      show((custom.value || custom.placeholder).split('\n'), false);
+    }
+    function choose(which) {
+      Array.from(tabs.children).forEach((button, i) => button.setAttribute('aria-pressed', i === which));
+      sheets.classList.toggle('terminal', examples[which]?.[0] === 'Codex');
+      custom.hidden = which !== examples.length;
+      if (custom.hidden) {
+        const [, lines, preserve, markdown] = examples[which];
+        show(lines, preserve, markdown);
+      } else {
+        showCustom();
+        custom.focus();
+      }
+    }
+    custom.oninput = showCustom;
+    proofs.forEach((pre, i) => {
+      pre.onscroll = () => { proofs[1-i].scrollLeft = pre.scrollLeft; };
+    });
+    [...examples, ['직접 입력']].forEach(([label], i) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = label;
+      button.onclick = () => choose(i);
+      tabs.append(button);
+    });
+    choose(0);
+    byId('try').onclick = event => {
+      event.preventDefault();
+      choose(examples.length);
+      byId('compare').scrollIntoView({block: 'start'});
+    };
+    for (const link of document.querySelectorAll('[data-example]')) {
+      link.onclick = () => {
+        size.value = 14;
+        size.oninput();
+        choose(Number(link.dataset.example));
+      };
+    }
+    byId('guide').onchange = event => sheets.classList.toggle('guide', event.target.checked);
+    size.oninput = () => {
+      const px = size.valueAsNumber;
+      document.documentElement.style.setProperty('--size', px + 'px');
+      document.documentElement.style.setProperty('--leading', Math.round(px * 25/14) + 'px');
+      byId('px').value = px + 'px';
+    };
+    const themeButtons = document.querySelectorAll('button.theme');
+    function toggleTheme() {
+      const dark = document.documentElement.classList.toggle('dark');
+      for (const button of themeButtons) {
+        button.textContent = dark ? '밝은 배경' : '어두운 배경';
+        button.setAttribute('aria-pressed', dark);
+      }
+    }
+    for (const button of themeButtons) button.onclick = toggleTheme;
+    Promise.all(['UnCodePro', 'UnCodePro Serif'].flatMap(name =>
+      [400,700].map(weight => document.fonts.load(weight + ' 14px "' + name + '"', '한글AB'))
+    )).then(faces => {
+      if (faces.some(list => !list.length)) throw Error('missing font');
+    }).catch(() => {
+      const message = byId('feedback');
+      message.hidden = false;
+      message.textContent = '웹폰트를 불러오지 못했습니다. uncodepro.css와 WOFF2 파일을 같은 폴더에 두세요.';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+[project]
+name = "uncodepro"
+version = "1.0.0"
+description = "Reproducible 1:2 Korean and Latin coding fonts"
+requires-python = ">=3.12,<3.13"
+license = "OFL-1.1"
+dependencies = [
+    "brotli==1.2.1",
+    "fonttools==4.69.1",
+    "uharfbuzz==0.57.0",
+    "opentype-sanitizer==9.2.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.12"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["E501", "RUF001", "RUF002", "RUF003"]
+
+[tool.pytest.ini_options]
+addopts = "--disable-plugin-autoload"
+pythonpath = ["."]
+testpaths = ["tests"]

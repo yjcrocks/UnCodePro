@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UnCodePro · 웹폰트 검사</title>
+<link rel="stylesheet" href="../dist/web/uncodepro.css">
+<style>
+  body { max-width: 65rem; padding: 2rem; margin: auto; font: 16px/1.6 system-ui, sans-serif }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere }
+  [data-result=pass] { color: #006449 } [data-result=fail] { color: #b6262e }
+</style>
+<h1>UnCodePro 웹폰트 검사</h1>
+<p>현대 한글 전체를 20px로 그려 NFC와 NFD의 픽셀을 대조합니다. 12~36px에서는 영문과 한글의 폭을 비교합니다.</p>
+<pre id="report" role="status"></pre>
+<script>
+  const report = document.getElementById('report');
+  const families = ['UnCodePro', 'UnCodePro Serif', 'UnCodePro NF', 'UnCodePro Serif NF'];
+  const canvas = document.createElement('canvas');
+  canvas.width = 688; canvas.height = 32;
+  const ctx = canvas.getContext('2d', {willReadFrequently: true});
+  function render(text) {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillText(text, 8, 23);
+    return new Uint32Array(ctx.getImageData(0, 0, canvas.width, canvas.height).data.buffer);
+  }
+  function check(ok, error) { if (!ok) throw new Error(error); }
+  async function verify(family, weight) {
+    const setFont = size => weight + ' ' + size + 'px "' + family + '"';
+    const faces = await document.fonts.load(setFont(20), '한글AB');
+    check(faces.length === 1 && faces[0].status === 'loaded' && +faces[0].weight === weight,
+          family + ' ' + weight + ' unavailable');
+    for (let size = 12; size <= 36; ++size) {
+      ctx.font = setFont(size);
+      for (const [s, units] of [['Wi0_',4], ['한글',4], ['한글',4], ['ㄱㅏ',4], ['가A값9',6]]) {
+        const width = ctx.measureText(s).width;
+        check(Math.abs(width - units * size * .6) < .01, setFont(size) + ' ' + s + ' ' + width);
+      }
+    }
+    ctx.font = setFont(20);
+    for (let i = 0; i < 399; ++i) {
+      const first = 0xAC00 + 28 * i;
+      const text = Array.from({length: 28}, (_, t) => String.fromCharCode(first + t)).join('');
+      const nfd = text.normalize('NFD');
+      check(nfd.length === 83 && ctx.measureText(text).width === 672 &&
+            ctx.measureText(nfd).width === 672, family + ' ' + text + ' advance');
+      const a = render(text), b = render(nfd);
+      for (let p = 0; p < a.length; ++p) {
+        if (a[p] !== b[p]) throw new Error(family + ' ' + weight + ' ' + text + ' pixel ' + p);
+      }
+    }
+    report.textContent += family + ' ' + weight + '   OK    25개 크기    NFC/NFD 11,172쌍\n';
+  }
+  (async () => {
+    for (const family of families) for (const weight of [400,700]) {
+      await verify(family, weight);
+      await new Promise(resolve => requestAnimationFrame(resolve));
+    }
+    report.dataset.result = 'pass';
+    report.textContent += '\nPASS';
+  })().catch(error => {
+    report.dataset.result = 'fail';
+    report.textContent += '\nFAIL  ' + error;
+  });
+</script>
+</html>
